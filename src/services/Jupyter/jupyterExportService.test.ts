@@ -11,7 +11,8 @@ import {
   getExportsList,
   getDatalabExportsList,
   retryExportRequest,
-  getExportLogs
+  getExportLogs,
+  extractExportPurposes
 } from './jupyterExportService'
 
 const get = api.get as ReturnType<typeof vi.fn>
@@ -129,5 +130,29 @@ describe('getExportLogs', () => {
     const err = new Error('boom')
     get.mockRejectedValueOnce(err)
     await expect(getExportLogs('abc')).rejects.toBe(err)
+  })
+})
+
+describe('extractExportPurposes', () => {
+  it('requests the selected output formats and dates as a blob', async () => {
+    get.mockResolvedValue({ status: 200, data: new Blob(['csv']) })
+    const res = await extractExportPurposes(['csv', 'xlsx'], '2026-12-01', '2026-12-31')
+    expect(get).toHaveBeenCalledWith(
+      '/exports/purposes-extraction/?output_format=csv,xlsx&start_date=2026-12-01&end_date=2026-12-31',
+      { responseType: 'blob' }
+    )
+    expect(res.status).toBe(200)
+  })
+
+  it('omits the dates that are not given', async () => {
+    get.mockResolvedValue({ status: 204 })
+    await extractExportPurposes(['csv'], null, null)
+    expect(get).toHaveBeenCalledWith('/exports/purposes-extraction/?output_format=csv', { responseType: 'blob' })
+  })
+
+  it('rethrows when the request throws', async () => {
+    const err = new Error('boom')
+    get.mockRejectedValueOnce(err)
+    await expect(extractExportPurposes(['csv'], null, null)).rejects.toBe(err)
   })
 })

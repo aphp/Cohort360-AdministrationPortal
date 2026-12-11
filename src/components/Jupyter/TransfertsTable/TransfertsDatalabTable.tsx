@@ -22,10 +22,12 @@ import { ReactComponent as FilterIcon } from 'assets/icones/filter.svg'
 import AddIcon from '@mui/icons-material/Add'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import AssignmentIcon from '@mui/icons-material/Assignment'
+import FileDownloadIcon from '@mui/icons-material/FileDownload'
 
 import DataTable from 'components/DataTable/DataTable'
 import TransfertDatalabForm from 'components/Jupyter/TransfertForm/TransfertDatalabForm'
 import TransfertsFilters from 'components/Jupyter/TransfertsFilters/TransfertsFilters'
+import ExportPurposesExtraction from 'components/Jupyter/ExportPurposesExtraction/ExportPurposesExtraction'
 import SearchBar from 'components/SearchBar/SearchBar'
 import CommonSnackbar from 'components/Snackbar/Snackbar'
 import { getDatalabExportsList, getExportLogs, retryExportRequest } from 'services/Jupyter/jupyterExportService'
@@ -60,6 +62,7 @@ const TransfertsDatalabTable: React.FC<TransfertsDatalabTableProps> = ({ userRig
   const [searchInput, setSearchInput] = useState('')
   const [filters, setFilters] = useState(defaultFilters)
   const [openFilters, setOpenFilters] = useState(false)
+  const [openPurposesExtraction, setOpenPurposesExtraction] = useState(false)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [selectedExport, setSelectedExport] = useState<Export | undefined>()
 
@@ -239,6 +242,17 @@ const TransfertsDatalabTable: React.FC<TransfertsDatalabTableProps> = ({ userRig
           >
             Filtrer
           </Button>
+          {userRights.right_extract_export_purposes && (
+            <Button
+              variant="contained"
+              disableElevation
+              startIcon={<FileDownloadIcon style={{ fontSize: 15 }} />}
+              className={classes.filterButton}
+              onClick={() => setOpenPurposesExtraction(true)}
+            >
+              Extraire les motivations des exports locaux
+            </Button>
+          )}
         </Grid>
         <Grid container item justifyContent="flex-end">
           {filters.exportType.length > 0 &&
@@ -397,6 +411,7 @@ const TransfertsDatalabTable: React.FC<TransfertsDatalabTableProps> = ({ userRig
           onClose={() => setOpenFilters(false)}
         />
       )}
+      {openPurposesExtraction && <ExportPurposesExtraction onClose={() => setOpenPurposesExtraction(false)} />}
       <Dialog
         open={dialogOpen}
         onClose={handleCloseDialog}
