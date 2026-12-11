@@ -34,7 +34,7 @@ import { getDatalabExportsList, getExportLogs, retryExportRequest } from 'servic
 
 import { Column, DatalabTransferForm, Export, ExportFilters, Order, UserRole } from 'types'
 import useStyles from './styles'
-import { extractFilename } from 'utils/download'
+import { downloadBlob, extractFilename } from 'utils/download'
 import { getExportStatusChipProps, removeFilterValue } from './helpers'
 
 type TransfertsDatalabTableProps = {
@@ -191,15 +191,7 @@ const TransfertsDatalabTable: React.FC<TransfertsDatalabTableProps> = ({ userRig
       const logsResponse = await getExportLogs(exportRequest.uuid)
       if (logsResponse) {
         const filename = extractFilename(logsResponse.headers['content-disposition'])
-        const blob = new Blob([logsResponse.data], { type: 'application/json' })
-        const url = globalThis.URL.createObjectURL(blob)
-        const link = document.createElement('a')
-        link.href = url
-        link.setAttribute('download', filename)
-        document.body.appendChild(link)
-        link.click()
-        link.remove()
-        globalThis.URL.revokeObjectURL(url)
+        downloadBlob(new Blob([logsResponse.data], { type: 'application/json' }), filename)
       }
     } catch (error: any) {
       const errorMessage = await error.response.data.text()
