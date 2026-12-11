@@ -18,7 +18,8 @@ export const userDefaultRoles: UserRole = {
   right_manage_datalabs: false,
   right_read_datalabs: false,
   right_search_patients_unlimited: false,
-  right_read_logs: false
+  right_read_logs: false,
+  right_extract_export_purposes: false
 }
 
 export const getMyAccesses = async () => {
