@@ -114,3 +114,14 @@ export const getExportLogs = async (exportId: string) => {
     throw error
   }
 }
+
+export const extractExportPurposes = async (
+  outputFormats: string[],
+  startDate: string | null,
+  endDate: string | null
+) => {
+  const params = [`output_format=${outputFormats.join()}`]
+  if (startDate) params.push(`start_date=${startDate}`)
+  if (endDate) params.push(`end_date=${endDate}`)
+  return await api.get(`/exports/purposes-extraction/?${params.join('&')}`, { responseType: 'blob' })
+}
