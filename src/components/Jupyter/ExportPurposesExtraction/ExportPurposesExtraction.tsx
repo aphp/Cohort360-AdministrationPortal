@@ -57,7 +57,7 @@ const ExportPurposesExtraction: React.FC<ExportPurposesExtractionProps> = ({ onC
   const [message, setMessage] = useState<Message | null>(null)
 
   const invalidDate = [startDate, endDate].some((date) => date !== null && !date.isValid())
-  const dateError = !invalidDate && startDate !== null && endDate !== null && endDate.isBefore(startDate, 'day')
+  const dateError = !invalidDate && startDate !== null && !!endDate?.isBefore(startDate, 'day')
 
   const onChangeDate = (setDate: (date: Moment | null) => void, date: Moment | null) => {
     setMessage(null)
