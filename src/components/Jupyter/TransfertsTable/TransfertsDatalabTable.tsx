@@ -28,6 +28,7 @@ import DataTable from 'components/DataTable/DataTable'
 import TransfertDatalabForm from 'components/Jupyter/TransfertForm/TransfertDatalabForm'
 import TransfertsFilters from 'components/Jupyter/TransfertsFilters/TransfertsFilters'
 import ExportPurposesExtraction from 'components/Jupyter/ExportPurposesExtraction/ExportPurposesExtraction'
+import useExportPurposesExtractionEnabled from 'hooks/useExportPurposesExtractionEnabled'
 import SearchBar from 'components/SearchBar/SearchBar'
 import CommonSnackbar from 'components/Snackbar/Snackbar'
 import { getDatalabExportsList, getExportLogs, retryExportRequest } from 'services/Jupyter/jupyterExportService'
@@ -63,6 +64,7 @@ const TransfertsDatalabTable: React.FC<TransfertsDatalabTableProps> = ({ userRig
   const [filters, setFilters] = useState(defaultFilters)
   const [openFilters, setOpenFilters] = useState(false)
   const [openPurposesExtraction, setOpenPurposesExtraction] = useState(false)
+  const exportPurposesExtractionEnabled = useExportPurposesExtractionEnabled()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [selectedExport, setSelectedExport] = useState<Export | undefined>()
 
@@ -234,7 +236,7 @@ const TransfertsDatalabTable: React.FC<TransfertsDatalabTableProps> = ({ userRig
           >
             Filtrer
           </Button>
-          {userRights.right_extract_export_purposes && (
+          {userRights.right_extract_export_purposes && exportPurposesExtractionEnabled && (
             <Button
               variant="contained"
               disableElevation
