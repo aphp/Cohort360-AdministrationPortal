@@ -45,6 +45,17 @@ describe('HomePage', () => {
     expect(screen.queryByRole('button', { name: /Maintenance/i })).not.toBeInTheDocument()
   })
 
+  it('shows the Fonctionnalités button only with the right to manage feature flags or full admin', () => {
+    const { unmount } = renderWithProviders(<HomePage />, {
+      preloadedState: { me: meWith({ right_manage_feature_flags: true }) }
+    })
+    expect(screen.getByRole('button', { name: /Fonctionnalités/i })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Maintenance/i })).not.toBeInTheDocument()
+    unmount()
+    renderWithProviders(<HomePage />, { preloadedState: { me: meWith({ right_read_logs: true }) } })
+    expect(screen.queryByRole('button', { name: /Fonctionnalités/i })).not.toBeInTheDocument()
+  })
+
   it('navigates to the chosen page when its button is clicked', async () => {
     navigate.mockClear()
     renderWithProviders(<HomePage />, { preloadedState: { me: meWith({ right_full_admin: true }) } })

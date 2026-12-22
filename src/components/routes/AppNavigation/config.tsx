@@ -1,5 +1,7 @@
 import React from 'react'
 import { RouteObject } from 'react-router'
+import { UserRole } from 'types'
+import { canManageFeatureFlags } from 'utils/userRoles'
 import Login from 'views/Login/Login'
 import HomePage from 'views/HomePage/HomePage'
 import HealthCheck from 'views/HealthCheck/HealthCheck'
@@ -15,6 +17,7 @@ import Logs from 'views/Console-Admin/Logs/Logs'
 import TransfertDatalab from 'views/Jupyter/Transfert/TransfertDatalab'
 import ContentManagement from 'views/Console-Admin/ContentManagement'
 import MaintenanceManagement from 'views/Console-Admin/Maintenance'
+import FeatureFlags from 'views/Console-Admin/FeatureFlags'
 import Datalabs from 'views/Jupyter/Datalabs/Datalabs'
 
 type configRoute = RouteObject & {
@@ -22,6 +25,8 @@ type configRoute = RouteObject & {
   displayPortailTopBar?: boolean
   isPrivate?: boolean
   name?: string
+  /** When set, a user without these rights is sent back to the home page, even when typing the URL */
+  rightsToSee?: (userRights: UserRole) => boolean | null
 }
 
 const configRoutes: configRoute[] = [
@@ -157,6 +162,20 @@ const configRoutes: configRoute[] = [
     name: 'Maintenance',
     isPrivate: true,
     element: <MaintenanceManagement />
+  },
+
+  /**
+   * Console-Admin Feature flags View
+   */
+
+  {
+    exact: true,
+    displayPortailTopBar: true,
+    path: '/console-admin/feature-flags',
+    name: 'Fonctionnalités',
+    isPrivate: true,
+    rightsToSee: canManageFeatureFlags,
+    element: <FeatureFlags />
   },
 
   /**

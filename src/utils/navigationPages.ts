@@ -1,4 +1,5 @@
 import { UserRole } from 'types'
+import { canManageFeatureFlags } from 'utils/userRoles'
 
 export type NavigationPage = {
   name: string
@@ -50,6 +51,11 @@ export const getConsolePages = (userRights: UserRole, usersLabel = 'Utilisateurs
     name: 'Maintenance',
     pathname: '/console-admin/maintenance',
     rightsToSee: userRights.right_full_admin
+  },
+  {
+    name: 'Fonctionnalités',
+    pathname: '/console-admin/feature-flags',
+    rightsToSee: canManageFeatureFlags(userRights)
   },
   {
     name: 'Contenus',

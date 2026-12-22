@@ -5,6 +5,7 @@ import { useAppSelector } from 'state/index'
 
 import configRoutes from './config'
 import PrivateRoute from '../PrivateRoute'
+import RightRoute from '../RightRoute'
 import AutoLogoutContainer from '../AutoLogoutContainer'
 import PortailTopBar from 'components/PortailTopBar/PortailTopBar'
 
@@ -31,7 +32,15 @@ const AppNavigation = () => (
             <Route
               index={index}
               path={route.path}
-              element={<Layout displayPortailTopBar={route.displayPortailTopBar}>{route.element}</Layout>}
+              element={
+                <Layout displayPortailTopBar={route.displayPortailTopBar}>
+                  {route.rightsToSee ? (
+                    <RightRoute rightsToSee={route.rightsToSee}>{route.element}</RightRoute>
+                  ) : (
+                    route.element
+                  )}
+                </Layout>
+              }
             />
           </Route>
         ) : (
