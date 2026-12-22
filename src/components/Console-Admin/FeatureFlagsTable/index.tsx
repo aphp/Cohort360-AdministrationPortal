@@ -115,6 +115,7 @@ const FeatureFlagsTable = ({ flags, notify, onFlagUpdated, onReload }: FeatureFl
                   </TableCell>
                   <TableCell>
                     <RadioGroup
+                      className={classes.radioGroup}
                       aria-label={`État de ${flag.label}`}
                       value={flag.enabled ? 'enabled' : 'disabled'}
                       onChange={(event) => setPending({ flag, patch: { enabled: event.target.value === 'enabled' } })}
@@ -125,6 +126,7 @@ const FeatureFlagsTable = ({ flags, notify, onFlagUpdated, onReload }: FeatureFl
                   </TableCell>
                   <TableCell>
                     <RadioGroup
+                      className={classes.radioGroup}
                       aria-label={`Mode d'ouverture de ${flag.label}`}
                       value={flag.audience}
                       onChange={(event) =>

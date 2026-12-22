@@ -133,6 +133,9 @@ describe('FeatureFlagUsers', () => {
     await waitFor(() => expect(onListChange).toHaveBeenCalled())
     const list = await screen.findByRole('list', { name: 'Utilisateurs autorisés' })
     expect(within(list).getByText('1234567 — John DOE (1234567)')).toBeInTheDocument()
+    // the search is cleared, so the added user is not shown twice
+    expect(screen.getByLabelText('Rechercher un utilisateur par APH ou par nom')).toHaveValue('')
+    expect(screen.queryByRole('list', { name: 'Résultats de la recherche' })).not.toBeInTheDocument()
   })
 
   it('refuses a user already in the list without calling the backend', async () => {
@@ -155,6 +158,8 @@ describe('FeatureFlagUsers', () => {
     await userEvent.click(within(await searchResults()).getByRole('button', { name: 'Ajouter' }))
     await waitFor(() => expect(notify).toHaveBeenCalledWith('info', 'Cet utilisateur a déjà accès à cette fonctionnalité.'))
     expect(onListChange).not.toHaveBeenCalled()
+    // nothing was added: the search stays as typed
+    expect(screen.getByLabelText('Rechercher un utilisateur par APH ou par nom')).toHaveValue('doe')
   })
 
   it('removes a user', async () => {

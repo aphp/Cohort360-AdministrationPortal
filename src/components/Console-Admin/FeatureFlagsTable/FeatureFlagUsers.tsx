@@ -116,12 +116,14 @@ const FeatureFlagUsers = ({ flag, notify, onListChange }: FeatureFlagUsersProps)
     }
   }, [debouncedSearch])
 
-  const changeList = async (change: () => Promise<unknown>) => {
+  /** Returns whether the change was saved */
+  const changeList = async (change: () => Promise<unknown>): Promise<boolean> => {
     setSaving(true)
     try {
       await change()
       await loadUsers()
       onListChange()
+      return true
     } catch (error) {
       if (isConflictError(error)) {
         notify('info', ALREADY_IN_LIST_MESSAGE)
@@ -130,17 +132,23 @@ const FeatureFlagUsers = ({ flag, notify, onListChange }: FeatureFlagUsersProps)
         console.error('Error while changing the users of the feature flag', error)
         notify('error', LIST_ERROR_MESSAGE)
       }
+      return false
     } finally {
       setSaving(false)
     }
   }
 
-  const onAdd = (username: string) => {
+  const onAdd = async (username: string) => {
     if (users.some((user) => user.username === username)) {
       notify('info', ALREADY_IN_LIST_MESSAGE)
       return
     }
-    changeList(() => addFeatureFlagUser(flag.id, username))
+    const added = await changeList(() => addFeatureFlagUser(flag.id, username))
+    if (added) {
+      // the added user now shows in the list only, not a second time among the results
+      setSearchInput('')
+      setSearchResults(null)
+    }
   }
 
   const onRemove = (username: string) => changeList(() => removeFeatureFlagUser(flag.id, username))
@@ -159,16 +167,12 @@ const FeatureFlagUsers = ({ flag, notify, onListChange }: FeatureFlagUsersProps)
       <>
         <List dense className={classes.usersList} aria-label="Résultats de la recherche">
           {searchResults.users.map((result) => (
-            <ListItem
-              key={result.username}
-              secondaryAction={
-                <Button size="small" variant="outlined" disabled={saving} onClick={() => onAdd(result.username)}>
-                  Ajouter
-                </Button>
-              }
-            >
+            <ListItem key={result.username} className={classes.userRow}>
               <ListItemText primary={`${result.username} — ${result.display_name}`} />
               <AccessChip active />
+              <Button size="small" variant="outlined" disabled={saving} onClick={() => onAdd(result.username)}>
+                Ajouter
+              </Button>
             </ListItem>
           ))}
         </List>
@@ -187,22 +191,18 @@ const FeatureFlagUsers = ({ flag, notify, onListChange }: FeatureFlagUsersProps)
     return (
       <List dense className={classes.usersList} aria-label="Utilisateurs autorisés">
         {users.map((user) => (
-          <ListItem
-            key={user.username}
-            secondaryAction={
-              <Button
-                size="small"
-                color="secondary"
-                variant="outlined"
-                disabled={saving}
-                onClick={() => onRemove(user.username)}
-              >
-                Retirer
-              </Button>
-            }
-          >
+          <ListItem key={user.username} className={classes.userRow}>
             <ListItemText primary={`${user.username} — ${user.display_name}`} />
             <AccessChip active={user.has_active_access} />
+            <Button
+              size="small"
+              color="secondary"
+              variant="outlined"
+              disabled={saving}
+              onClick={() => onRemove(user.username)}
+            >
+              Retirer
+            </Button>
           </ListItem>
         ))}
       </List>
