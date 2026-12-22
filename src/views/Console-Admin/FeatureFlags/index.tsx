@@ -40,7 +40,7 @@ const FeatureFlags = () => {
   }
 
   useEffect(() => {
-    loadFlags()
+    void loadFlags()
   }, [])
 
   const onFlagUpdated = (updated: FeatureFlag) =>

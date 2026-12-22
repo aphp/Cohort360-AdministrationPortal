@@ -79,7 +79,7 @@ const FeatureFlagUsers = ({ flag, notify, onListChange }: FeatureFlagUsersProps)
   }
 
   useEffect(() => {
-    loadUsers()
+    void loadUsers()
   }, [flag.id])
 
   useEffect(() => {
@@ -110,7 +110,7 @@ const FeatureFlagUsers = ({ flag, notify, onListChange }: FeatureFlagUsersProps)
         }
       }
     }
-    runSearch()
+    void runSearch()
     return () => {
       cancelled = true
     }
