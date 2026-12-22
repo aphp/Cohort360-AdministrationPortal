@@ -137,7 +137,8 @@ const Login = () => {
       !_userRights.right_search_patients_by_ipp &&
       !_userRights.right_export_csv_xlsx_nominative &&
       !_userRights.right_export_jupyter_nominative &&
-      !_userRights.right_export_jupyter_pseudonymized
+      !_userRights.right_export_jupyter_pseudonymized &&
+      !_userRights.right_manage_feature_flags
     ) {
       setNoRights(true)
     } else {
