@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { createTheme, ThemeProvider, StyledEngineProvider } from '@mui/material'
 
 import App from './App'
+import { BACK_API_URL, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SENTRY_TRACES_SAMPLE_RATE } from './constants'
 
 const theme = createTheme({
   palette: {
@@ -93,3 +94,15 @@ root.render(
     </ThemeProvider>
   </StyledEngineProvider>
 )
+
+if (SENTRY_DSN) {
+  const config = {
+    dsn: SENTRY_DSN,
+    environment: SENTRY_ENVIRONMENT,
+    release: SENTRY_RELEASE,
+    tracesSampleRate: SENTRY_TRACES_SAMPLE_RATE
+  }
+  import('utils/telemetry')
+    .then(({ startTelemetry }) => startTelemetry(config, BACK_API_URL))
+    .catch((error) => console.error('Error while starting telemetry', error))
+}

@@ -47,3 +47,13 @@ export const EXPORT_PURPOSES_EXTRACTION_ENABLED =
 export const EXPORT_PURPOSES_EXTRACTION_ALLOWED_APH_CODES: string = import.meta.env.DEV
   ? (import.meta.env.VITE_EXPORT_PURPOSES_EXTRACTION_ALLOWED_APH_CODES ?? '')
   : '{VITE_EXPORT_PURPOSES_EXTRACTION_ALLOWED_APH_CODES}'
+
+export const SENTRY_DSN: string = import.meta.env.DEV ? (import.meta.env.VITE_SENTRY_DSN ?? '') : '{VITE_SENTRY_DSN}'
+export const SENTRY_ENVIRONMENT: string = import.meta.env.DEV
+  ? (import.meta.env.VITE_SENTRY_ENVIRONMENT ?? '')
+  : '{VITE_SENTRY_ENVIRONMENT}'
+export const SENTRY_RELEASE: string = import.meta.env.DEV
+  ? (import.meta.env.VITE_SENTRY_RELEASE ?? '')
+  : '{VITE_SENTRY_RELEASE}'
+export const SENTRY_TRACES_SAMPLE_RATE =
+  Number(import.meta.env.DEV ? import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE : '{VITE_SENTRY_TRACES_SAMPLE_RATE}') || 0
