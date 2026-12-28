@@ -24,6 +24,11 @@ sed -i "s@{VITE_EXPORT_PURPOSES_EXTRACTION_ALLOWED_APH_CODES}@$VITE_EXPORT_PURPO
 sed -i "s/{VITE_MAIL_SUPPORT}/$VITE_MAIL_SUPPORT/g" /app/build/assets/*.js
 sed -i "s/{VITE_MAIL_REGEX}/$VITE_MAIL_REGEX/g" /app/build/assets/*.js
 
+sed -i "s|{VITE_SENTRY_DSN}|$VITE_SENTRY_DSN|g" /app/build/assets/*.js
+sed -i "s|{VITE_SENTRY_ENVIRONMENT}|$VITE_SENTRY_ENVIRONMENT|g" /app/build/assets/*.js
+sed -i "s|{VITE_SENTRY_RELEASE}|$VITE_SENTRY_RELEASE|g" /app/build/assets/*.js
+sed -i "s|{VITE_SENTRY_TRACES_SAMPLE_RATE}|$VITE_SENTRY_TRACES_SAMPLE_RATE|g" /app/build/assets/*.js
+
 
 service nginx restart
 
