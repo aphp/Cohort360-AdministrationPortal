@@ -19,8 +19,13 @@ export const userDefaultRoles: UserRole = {
   right_read_datalabs: false,
   right_search_patients_unlimited: false,
   right_read_logs: false,
+  right_manage_feature_flags: false,
   right_extract_export_purposes: false
 }
+
+/** Rule of the Fonctionnalités page: its menu entry and its route must agree */
+export const canManageFeatureFlags = (userRights: UserRole) =>
+  userRights.right_full_admin || userRights.right_manage_feature_flags
 
 export const getMyAccesses = async () => {
   try {

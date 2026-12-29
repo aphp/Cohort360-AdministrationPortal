@@ -37,5 +37,6 @@ describe('PortailTopBar', () => {
     await userEvent.click(screen.getByRole('button', { name: /Console admin/i }))
     expect(screen.getByRole('menuitem', { name: /Logs/i })).toBeInTheDocument()
     expect(screen.getByRole('menuitem', { name: /Maintenance/i })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: /Fonctionnalités/i })).toBeInTheDocument()
   })
 })
